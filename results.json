@@ -1,0 +1,180 @@
+{
+  "config": {
+    "source": "Yahoo Finance daily futures closes (real market data)",
+    "symbols": {
+      "brent": "BZ=F",
+      "wti": "CL=F",
+      "gold": "GC=F",
+      "copper": "HG=F"
+    },
+    "start": "2021-12-20",
+    "end": "2026-12-18",
+    "n_obs": 1257,
+    "note": "daily sampling; VaR/ES are 1-day; returns are log returns"
+  },
+  "stationarity": {
+    "brent": {
+      "log_price": {
+        "adf_p": 0.1743,
+        "kpss_p": 0.01
+      },
+      "log_returns": {
+        "adf_p": 0.0,
+        "kpss_p": 0.1
+      },
+      "decision_log_price": "I(1) - difference once",
+      "decision_returns": "stationary"
+    },
+    "wti": {
+      "log_price": {
+        "adf_p": 0.1349,
+        "kpss_p": 0.01
+      },
+      "log_returns": {
+        "adf_p": 0.0,
+        "kpss_p": 0.1
+      },
+      "decision_log_price": "I(1) - difference once",
+      "decision_returns": "stationary"
+    },
+    "gold": {
+      "log_price": {
+        "adf_p": 0.8453,
+        "kpss_p": 0.01
+      },
+      "log_returns": {
+        "adf_p": 0.0,
+        "kpss_p": 0.1
+      },
+      "decision_log_price": "I(1) - difference once",
+      "decision_returns": "stationary"
+    },
+    "copper": {
+      "log_price": {
+        "adf_p": 0.5328,
+        "kpss_p": 0.01
+      },
+      "log_returns": {
+        "adf_p": 0.0,
+        "kpss_p": 0.1
+      },
+      "decision_log_price": "I(1) - difference once",
+      "decision_returns": "stationary"
+    }
+  },
+  "cointegration": {
+    "brent_wti": {
+      "tstat": -3.2455,
+      "pvalue": 0.0626,
+      "crit_5pct": -3.341,
+      "hedge_ratio": 0.9821,
+      "intercept": 0.1342,
+      "residual_adf_p": 0.0181,
+      "half_life_days": 7.68,
+      "spread_z_latest": 2.123,
+      "cointegrated_5pct": false
+    },
+    "gold_copper": {
+      "tstat": -3.1364,
+      "pvalue": 0.0812,
+      "crit_5pct": -3.341,
+      "hedge_ratio": 1.6599,
+      "intercept": 5.3694,
+      "residual_adf_p": 0.0241,
+      "half_life_days": 48.3,
+      "spread_z_latest": 0.28,
+      "cointegrated_5pct": false
+    }
+  },
+  "volatility": {
+    "series": "brent",
+    "omega": 0.1422,
+    "alpha": 0.0964,
+    "beta": 0.8827,
+    "persistence": 0.9791,
+    "half_life_days": 32.77,
+    "forecast_1d_vol_pct": 2.692,
+    "forecast_eval": {
+      "n_test": 252,
+      "mse_garch": 636.5023,
+      "mse_rolling_var": 788.6211,
+      "mse_ratio_garch_over_baseline": 0.8071,
+      "corr_forecast_vol_vs_abs_return": 0.5217
+    }
+  },
+  "risk": {
+    "series": "brent",
+    "window": 250,
+    "var95_historical": {
+      "alpha": 0.05,
+      "window": 250,
+      "n_test": 1006,
+      "exceptions": 55,
+      "exceedance_rate": 0.0547,
+      "expected_rate": 0.05,
+      "avg_var": 0.0369,
+      "avg_es": 0.0554,
+      "realized_es": 0.0585,
+      "kupiec_p": 0.5027,
+      "christoffersen_ind_p": 0.103,
+      "christoffersen_cc_p": 0.2114,
+      "pass_5pct": true
+    },
+    "var99_historical": {
+      "alpha": 0.01,
+      "window": 250,
+      "n_test": 1006,
+      "exceptions": 12,
+      "exceedance_rate": 0.0119,
+      "expected_rate": 0.01,
+      "avg_var": 0.0687,
+      "avg_es": 0.0795,
+      "realized_es": 0.0859,
+      "kupiec_p": 0.5508,
+      "christoffersen_ind_p": 0.1294,
+      "christoffersen_cc_p": 0.265,
+      "pass_5pct": true
+    },
+    "var95_parametric": {
+      "alpha": 0.05,
+      "window": 250,
+      "n_test": 1006,
+      "exceptions": 52,
+      "exceedance_rate": 0.0517,
+      "expected_rate": 0.05,
+      "avg_var": 0.037,
+      "avg_es": 0.0463,
+      "realized_es": 0.0596,
+      "kupiec_p": 0.8067,
+      "christoffersen_ind_p": 0.6433,
+      "christoffersen_cc_p": 0.8718,
+      "pass_5pct": true
+    },
+    "var99_parametric": {
+      "alpha": 0.01,
+      "window": 250,
+      "n_test": 1006,
+      "exceptions": 23,
+      "exceedance_rate": 0.0229,
+      "expected_rate": 0.01,
+      "avg_var": 0.0522,
+      "avg_es": 0.0598,
+      "realized_es": 0.0787,
+      "kupiec_p": 0.0004,
+      "christoffersen_ind_p": 0.1074,
+      "christoffersen_cc_p": 0.0006,
+      "pass_5pct": false
+    }
+  },
+  "forecast": {
+    "series": "brent",
+    "model": "ARIMA(1,1,1)",
+    "n_test": 252,
+    "refit_every": 10,
+    "rw_rmse": 0.03659,
+    "arima_rmse": 0.08466,
+    "rw_mae": 0.02631,
+    "arima_mae": 0.0648,
+    "arima_beats_rw_rmse": false
+  }
+}
